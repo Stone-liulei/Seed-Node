@@ -57,7 +57,7 @@ The repository answers these questions in increasing scope, and records the limi
 
 ## Current Architecture Overview
 
-The public source has three broad layers. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full mapping.
+The public source can be viewed as four broad, overlapping logical groups. These are organizational groupings, not strict dependency layers. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full mapping.
 
 | Layer | Main source | Purpose |
 |---|---|---|
@@ -83,7 +83,7 @@ The older `node_runtime.py` and the MVE-06 node remain in the repository for his
 The following statements are backed by repository tests and reproducible local runs; details, commands, and controls are in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 - The **full deterministic test suite passes** in a clean copy on Windows with Python 3.12: **425 tests**, all green (421 from the audited baseline plus 4 release-path tests added for B-01).
-- **16 deterministic MVE demos** (MVE-01..05, MVE-07..10; conditions include baseline/control arms) run with exit code 0 and no stderr output.
+- Historical release-validation runs recorded **16 deterministic MVE demo invocations** (MVE-01..05, MVE-07..10, including baseline/control arms); these invocations exited with code 0 and no stderr output. This historical count is not the number of invocations in the current reproduction examples.
 - **G-01** verifies that a learning application is one SQLite transaction: injected failures after the learning event, provider replacement, or self-model update roll back the whole learning application. This is single-process, application-exception scope only.
 - **I1** runs a real independent OS process (`g1_node`) with the MVE-06 lifecycle and the compute-learning path. A five-ask sequence produced `values=[14,14,23,23,22]`, `learned=[false,true,false,true,false]`, and self-model revisions `1→2→3`; after restart, the same process identity continued and a sixth ask produced 22/satisfied.
 - **I2** adds policy learning (`alpha` default-first → retry → learned `beta` → `beta` chosen via policy memory → reset → default-first) and one real DeepSeek semantic multiple-choice request through `g1_node`: `beta`, satisfied, usage 71 prompt + 5 completion tokens, 735.451 ms. That is **one default-prompt observation**, not semantic generalisation evidence.
@@ -190,7 +190,7 @@ An `ask` with `--options` and `--target` but **no** `--prompt` sends a policy ta
 
 ### Semantic multiple-choice task (`--prompt`)
 
-A request with a non-empty `--prompt`, `--options`, and `--target` uses the MVE-05/MVE-06 path: the node calls the configured model adapter and parses a strict JSON choice. **This is the only path that can read a model key or make a network/model call.** It is optional; deterministic tests do not use it.
+A request with a non-empty `--prompt`, `--options`, and `--target` uses the MVE-05/MVE-06 path: the node calls the configured model adapter and parses a strict JSON choice. **Within `g1_node`, this is the only request path that can read a model key or make a network/model call.** Other standalone experiment modules, including MVE-05 and MVE-06, have their own model-call paths. It is optional; deterministic tests do not use it.
 
 ```powershell
 .\.venv\Scripts\python.exe -m seednode.g1_node ask --home $g1Home `
@@ -234,7 +234,7 @@ Some tests start real subprocesses and use a `g1_node`/`mve06` temp home; they a
 
 ## Experiment Reproduction
 
-Each MVE has a CLI demo that takes a **fresh temporary DB path outside the repository**. For example:
+The MVE modules provide experiment-specific CLI entry points. Deterministic demo commands are available for the experiments listed in [EXPERIMENTS.md](EXPERIMENTS.md). MVE-06 provides node lifecycle and request commands rather than a `demo` command. Use a **fresh temporary DB path outside the repository** for database-backed demonstrations. For example:
 
 ```powershell
 $tmp = Join-Path $env:TEMP ("seed-node-demo-" + [guid]::NewGuid().ToString("N"))
