@@ -127,4 +127,4 @@ The following remain open (not release blockers for a clearly labelled experimen
 
 ## 13. Public Release Status of This Candidate
 
-This release candidate addresses the pre-release audit blockers (personal paths, license, documentation, source-only run path, Git baseline, CI configuration) and is ready for **Human Owner release review**. It is **not** a GitHub push, public repository publication, or formal G1 acceptance. Public release requires separate Human Owner authorization.
+This release candidate addresses the pre-release audit blockers (personal paths, license, documentation, source-only run path, Git baseline, CI configuration) and is ready for **Human Owner release review**. The repository may be staged on GitHub as a private repository. No public visibility change or formal GitHub Release has been authorized. It is not a formal G1 acceptance. Public release requires separate Human Owner authorization.

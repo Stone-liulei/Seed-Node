@@ -16,7 +16,7 @@
     "source": 36,
     "tests": 21,
     "total": 68,
-    "total_bytes": 1278555
+    "total_bytes": 1278642
   },
   "source_files": [
     "seednode/__init__.py",
@@ -142,8 +142,8 @@
     {
       "path": "LIMITATIONS.md",
       "category": "documentation",
-      "bytes": 13750,
-      "sha256": "846563efd947af62475117a569287de12342b1d1334d799d6dc43304072dbe31"
+      "bytes": 13837,
+      "sha256": "243c2522f86abaf4d7d5a5bcca37225449f5518b68b3ac53ffc921e6498f4d70"
     },
     {
       "path": "pyproject.toml",
