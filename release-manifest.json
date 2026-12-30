@@ -16,7 +16,7 @@
     "source": 36,
     "tests": 21,
     "total": 68,
-    "total_bytes": 1278974
+    "total_bytes": 1280383
   },
   "source_files": [
     "seednode/__init__.py",
@@ -130,8 +130,8 @@
     {
       "path": "EXPERIMENTS.md",
       "category": "documentation",
-      "bytes": 28881,
-      "sha256": "c5a8c4d02968a723cfaf2d27661538dc113b850222798bf17a2ab19a6b83096e"
+      "bytes": 30290,
+      "sha256": "b35b5d7890a0fd341097c41e693cd7459d5ce2e1fffc46b98c0b46da8c8c3a39"
     },
     {
       "path": "LICENSE",

@@ -17,6 +17,8 @@ These are **experiments**, not G1 acceptance. Results below are historical exper
 | Test harness | `python -m unittest`; deterministic tests use fakes/mocks/temporary homes; no real network |
 | Source baseline | public source checkout, no pip install required (source-only delivery) |
 
+All demonstrations must use fresh temporary databases and external node homes. Do not point any experiment at an existing project database, a real node home, or the repository's `var/` directory.
+
 Run all commands from the repository root with a Python 3.12 environment, for example:
 
 ```powershell
@@ -81,7 +83,7 @@ The current suite count is printed by unittest; the count above was verified in 
 ## 7. MVE-05 — Open Semantic Input and Real DeepSeek Path
 
 - **Objective:** compare a structural baseline (always first option) with a real model adapter on an open natural-language multiple-choice prompt.
-- **Preconditions:** fresh temporary DB; for the model arm, a DeepSeek key (default `Path.home()/.seed-node/model.key`, override `SEED_MODEL_KEY_FILE`), network access, and explicit approval for provider use/cost. No key is needed for the baseline arm or unit tests.
+- **Preconditions:** fresh temporary DB; for the model arm, a DeepSeek key (default `Path.home()/.seed-node/model.key`, override `SEED_MODEL_KEY_FILE`), network access, and explicit approval for provider use/cost. No key is needed for the baseline arm or unit tests. Historical real-model calls are historical observations only; unit tests use mocks/fakes, and the default reproduction does not call a real model.
 - **Execution entry:**
   - baseline: `python -m seednode.mve05 demo --db <fresh-temp-db> --mode baseline`
   - model: `python -m seednode.mve05 demo --db <fresh-temp-db> --mode model` (one real call)
@@ -93,7 +95,7 @@ The current suite count is printed by unittest; the count above was verified in 
 ## 8. MVE-06 — Minimal Independent Semantic Node
 
 - **Objective:** a foreground independent OS process with a home directory, lock, file queue, heartbeat/status/stop, and a real semantic multiple-choice request.
-- **Preconditions:** explicit external `--home`; for `ask`, a model key/network/approval. Tests use mock HTTP + dummy key + temporary home; no real network.
+- **Preconditions:** explicit external `--home`; for `ask`, a model key/network/approval. Tests use mock HTTP + dummy key + temporary home; no real network. The historical real call is a historical observation only; the default reproduction and tests use mocks/fakes and do not call a real model.
 - **Execution entry:**
   - `python -m seednode.mve06 start --home <external-home>`
   - `python -m seednode.mve06 ask --home <external-home> [--prompt ... --options ... --target beta]`
@@ -169,7 +171,7 @@ The current suite count is printed by unittest; the count above was verified in 
 ## 15. I2 — Policy Integration, Real Semantic Verification, and F-1
 
 - **Objective:** add MVE-04 policy tasks to `g1_node`; validate one real semantic default prompt through the integrated node; harden an outbox-read transient failure.
-- **Preconditions:** external `--home`; no key for policy/compute; one approved real semantic call requires key/network/budget.
+- **Preconditions:** external `--home`; no key for policy/compute; one approved real semantic call requires key/network/budget. The I2 real semantic observation is historical; unit tests use a fake adapter, and no real model call is required for the deterministic I2/policy/compute reproduction.
 - **Execution entry:**
   - policy: `ask --home <home> --options "alpha,beta" --target beta` (no `--prompt`); `--no-learn-policy`; `--reset-policy`.
   - semantic: `ask --home <home> --prompt "<question>" --options "alpha,beta,gamma" --target beta`.
@@ -207,6 +209,8 @@ G-01 and MVE-10 fault-round; see §13. Three MVE-09 failpoints (after learning e
 
 These can be reproduced from the public checkout on Windows + Python 3.12, using temp DBs/homes:
 
+All demonstrations must use fresh temporary databases and external node homes. Do not point any experiment at an existing project database, a real node home, or the repository's `var/` directory.
+
 ```powershell
 # from repo root after creating .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -223,19 +227,21 @@ foreach ($m in "mve01","mve02","mve03","mve04","mve07","mve08","mve09","mve10") 
 .\.venv\Scripts\python.exe -m seednode.mve10 demo --db (Join-Path $tmp "mve10-fault.db") --fault-round
 ```
 
-The deterministic class includes all 425 unit tests, the 16 audited demo invocations, MVE-07/08/09/10 deterministic chains, G-01 failpoints, policy/compute through `g1_node`, and fake-adapter semantic tests. Real model calls are not in this class.
+The deterministic class includes all 425 unit tests, the deterministic demo invocations explicitly listed above, MVE-07/08/09/10 deterministic chains, G-01 failpoints, policy/compute through `g1_node`, and fake-adapter semantic tests. The historical audit also recorded 16 deterministic demo invocations across its validation runs; that historical count is not the number of invocations in the reproduction script above. Real model calls are not in this class.
 
 ## 23. Real Model Experiments — Class B (key/network/cost/approval required)
+
+Class B experiments are optional and are not part of the default reproduction workflow. They must only be run with explicit authorization for provider use and associated costs. No real model call is required to reproduce the deterministic results in Class A.
 
 - MVE-05 model arm: `python -m seednode.mve05 demo --db <fresh> --mode model` (one call).
 - MVE-06 real semantic ask: `start` an external home, then `ask` with prompt/options/target; one model call per ask.
 - `g1_node` semantic ask: `ask --prompt ... --options ... --target ...`; one model call per ask.
 - Key: default `Path.home()/.seed-node/model.key`, override `SEED_MODEL_KEY_FILE`; do not commit it.
-- The test suite does not make these calls. Historical evidence includes one MVE-05 real call, one MVE-06 real call, one I2 real default-prompt call through `g1_node`, and four additional user/assistant trials; only three have archived primary call records and billing was not independently verified. Treat all real-model results as **limited experimental observations**, not reproducible offline guarantees.
+- Historical application records account for seven model calls in total: one MVE-05 call, one MVE-06 call, one I2 default-prompt call through `g1_node`, and four additional historical call entries. Only three calls have archived primary call records. The remaining four entries have not been independently verified against provider billing records. Treat all real-model results as **limited experimental observations**, not reproducible offline guarantees.
 
 ## 24. Evidence That Cannot Be Fully Reproduced from Public Source Alone — Class C
 
-The public repository does not include the internal audit reports, raw model-call ledgers, provider receipts, internal evidence directories, or full G1 acceptance material. Therefore these claims cannot be independently re-derived from public files alone: the seven-call historical total, exact billing, one-off raw model outputs, internal Reviewer/Test Engineer reports, full G1 readiness mapping, Task C runs, and earlier exploratory evidence. The public repository reports their outcomes only as bounded summaries in [LIMITATIONS.md](LIMITATIONS.md) and this document; it does not claim they are independently reproducible from the public tree.
+The public repository does not include the internal audit reports, raw model-call ledgers, provider receipts, internal evidence directories, or full G1 acceptance material. Therefore these claims cannot be independently re-derived from public files alone: the seven-call historical total, exact billing, one-off raw model outputs, internal Reviewer/Test Engineer reports, full G1 readiness mapping, internal Task C design and static-review materials, and earlier exploratory evidence. The public repository reports their outcomes only as bounded summaries in [LIMITATIONS.md](LIMITATIONS.md) and this document; it does not claim they are independently reproducible from the public tree.
 
 ## 25. Known Reproduction Limitations
 
