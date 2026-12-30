@@ -50,7 +50,7 @@ Do not include real API keys, real database contents, personal paths, or third-p
 ## 5. Credential Management
 
 - Default model key location: `Path.home()/.seed-node/model.key` — outside the repository. Override with `SEED_MODEL_KEY_FILE`.
-- `g1_node` compute and policy paths do not read a key or call a model. Only an explicit semantic prompt request (`--prompt`) constructs the model adapter; `mve05 demo --mode model` and MVE-06 `ask` are the other optional model callers.
+- Within `g1_node`, only an explicit semantic prompt request (`--prompt`) constructs and uses the model adapter; compute and policy paths do not read a key or call a model. Other standalone optional model callers include `mve05 demo --mode model` and MVE-06 `ask`.
 - Never place API keys, tokens, passwords, or `.env` files in the repository, source, tests, database, events, memories, state, logs, or evidence. Do not print keys; do not commit shell history containing them.
 - The repository's test suite uses no real key and no real network/model calls. Dummy test fixtures (for example a labeled dummy key in a local mock test) are not credentials and must not be replaced with a real key.
 - Use a dedicated provider key with minimal scope/credit where possible; rotate it if you suspect exposure. The project cannot revoke or manage provider credentials.
@@ -66,9 +66,9 @@ Do not include real API keys, real database contents, personal paths, or third-p
 ## 7. Known Security Boundaries
 
 - **No production authorization/grant system.** The experimental `permissions` fields in `mve.self_model` are descriptive only; they are not an access-control system and do not gate actions. There is no default-deny capability broker.
-- **No real external tools/actions.** The experiments use controlled local comparisons, local pure-function capabilities (`add`, `double`), and model choice parsing. There is no shell/browser/file-write tool with real side effects.
+- **No real external tools/actions.** The experiments use controlled local comparisons, local pure-function capabilities (`add`, `double`), and model choice parsing. There is no general-purpose shell, browser, or arbitrary file-operation capability exposed as a node action. Normal database, queue, and runtime-state writes are still performed locally.
 - **Model output is untrusted input.** The semantic path parses strict JSON choice labels and validates options; it is not a general-purpose secure execution path. Do not expose the node as a network service.
 - **Local single-node scope.** File-queue processing is single-writer/sequential. Concurrency, multi-client hostile input, and adversarial local users are not a tested security boundary.
 - **No production crash/power-loss guarantees.** G-01 covers single-process application-exception rollback for one learning transaction; F-1 covers a transient outbox-read retry. Neither is a crash/concurrency security guarantee.
-- **Research evidence may contain synthetic model prompts only.** Real model calls are limited and require explicit provider approval; no key material is stored in events/memories by the code.
+- **Research evidence and credentials.** Real model calls are optional and require explicit user invocation with provider credentials. The documented default key location is outside the repository. The implementation is not a general-purpose secret-management system; users must not place credentials in prompts, inputs, events, memories, or other application data.
 - **No warranty.** This release candidate is provided under Apache License 2.0 on an “AS IS” basis, without warranties or conditions of any kind. See [LICENSE](LICENSE).

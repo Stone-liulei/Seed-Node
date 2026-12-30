@@ -16,7 +16,7 @@
     "source": 36,
     "tests": 21,
     "total": 68,
-    "total_bytes": 1281244
+    "total_bytes": 1281566
   },
   "source_files": [
     "seednode/__init__.py",
@@ -160,8 +160,8 @@
     {
       "path": "SECURITY.md",
       "category": "documentation",
-      "bytes": 6744,
-      "sha256": "a1f5a38dca87d3ea5a95fae44ee72f44de8cfd327159339b9141849e9c38f936"
+      "bytes": 7066,
+      "sha256": "986f4c95f6ff0e8815283a09ba07898157f3bc1e2a06aa9b4ca127c07b9f97db"
     },
     {
       "path": "seednode/__init__.py",
