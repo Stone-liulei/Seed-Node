@@ -12,11 +12,11 @@
   "counts": {
     "ci": 1,
     "configuration": 2,
-    "documentation": 8,
+    "documentation": 9,
     "source": 36,
     "tests": 21,
-    "total": 68,
-    "total_bytes": 1281643
+    "total": 69,
+    "total_bytes": 1297561
   },
   "source_files": [
     "seednode/__init__.py",
@@ -86,6 +86,7 @@
     "EXPERIMENTS.md",
     "LICENSE",
     "LIMITATIONS.md",
+    "PROJECT_HISTORY.md",
     "README.md",
     "SECURITY.md"
   ],
@@ -144,6 +145,12 @@
       "category": "documentation",
       "bytes": 14169,
       "sha256": "25f4a7995b4003fab12bc77b9cb0641437e2a69a74a7409326b678a92372bb00"
+    },
+    {
+      "path": "PROJECT_HISTORY.md",
+      "category": "documentation",
+      "bytes": 15918,
+      "sha256": "ce329210c89aaa90c3d4b96b165cadc3106017f56469f0d85b45c6a3a60a4f87"
     },
     {
       "path": "pyproject.toml",
