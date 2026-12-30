@@ -64,7 +64,7 @@ Useful targeted commands:
 ## 5. Code Conventions
 
 - Python 3.12; standard library only for runtime code. Do not add third-party dependencies without a clear proposal and review.
-- Keep the existing architecture: Process/State/Event/Memory and the `RuntimeFacade`/`SQLiteStore` foundation. Do not expand the architecture merely for a contribution.
+- Preserve the existing Process/State/Event/Memory model and the `RuntimeFacade`/`SQLiteStore` foundation unless a contribution demonstrates a concrete need for change. Architectural changes must include a clear problem statement, a minimal proposal, and deterministic tests.
 - Small modules and functions; preserve explicit error handling and fail-closed behavior.
 - No hidden result fabrication: missing capability/info/invalid input must produce an explicit error or missing state, not a substituted success value.
 - Keep experiment code isolated. Do not wire experimental behavior into `g1_node` without tests and documentation of the integration boundary.
@@ -110,7 +110,7 @@ Never send a real database or a real model-call transcript containing private co
 4. Include a risk note: what could break and what was not tested.
 5. A maintainer reviews for scope, factual claims, test quality, and sensitive-data hygiene.
 6. Do not include unrelated formatting/refactors, generated evidence, or internal reports.
-7. Do not push or change repository visibility; maintainer release actions are separate.
+7. Do not independently change repository visibility, create release tags, or publish GitHub Releases. Public visibility changes and release actions require explicit authorization from the Human Owner.
 
 This project does not use a complex approval hierarchy. Review focuses on correctness, reproducibility, and keeping public claims honest.
 
@@ -119,7 +119,7 @@ This project does not use a complex approval hierarchy. Review focuses on correc
 - Add deterministic tests for new behaviour; no real model/network/key in the default test suite.
 - Preserve or extend the existing failure/control cases: missing capability/info, invalid input, reset/no-feedback, failed replacement, rollback, restart.
 - Tests must use external temporary paths (`tempfile`) and explicit `--home`/`--db`; assert that real `var/` data is not touched.
-- For `g1_node`/CLI changes, include a real-subprocess test with a temporary external home.
+- For `g1_node`/CLI changes, include a subprocess integration test with a temporary external home.
 - For path/default changes, include a release-path test proving home-derived defaults and no developer-machine absolute literals.
 - If the total test count changes, state the old and new counts and why.
 
