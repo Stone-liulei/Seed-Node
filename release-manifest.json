@@ -16,7 +16,7 @@
     "source": 36,
     "tests": 21,
     "total": 68,
-    "total_bytes": 1275087
+    "total_bytes": 1278226
   },
   "source_files": [
     "seednode/__init__.py",
@@ -112,8 +112,8 @@
     {
       "path": "ARCHITECTURE.md",
       "category": "documentation",
-      "bytes": 20878,
-      "sha256": "e47718b5e7c9fa8ac22dd3bf5bf5b688721879eaa92f96d10ea6a5556cdbc8be"
+      "bytes": 24017,
+      "sha256": "a16b11197fe8190df5613fbd98ffea3dfae71e499f5059344c3f74be653c6edf"
     },
     {
       "path": "CHANGELOG.md",

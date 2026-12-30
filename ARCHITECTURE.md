@@ -82,26 +82,29 @@ Tests mirror these modules under `tests/`: foundation tests, `test_mve01..10.py`
 
 ## 5. Runtime Lifecycle
 
-`g1_node` (`seednode/g1_node.py`) is the current integrated lifecycle:
+`g1_node` (`seednode/g1_node.py`) is the current integrated lifecycle. A **normal** lifetime is:
 
 1. Require an explicit `--home` directory outside the repository.
-2. Acquire a per-home file lock (`RuntimeFileLock`, using Windows lock semantics). A second `start` for the same home fails.
+2. Acquire a per-home file lock (`RuntimeFileLock`; the class is defined in `node_runtime.py` and imported via `mve06`; Windows lock semantics). A second `start` for the same home fails.
 3. Initialize or open `<home>/node.db`; bootstrap the single process (`_ensure_bootstrap` in `mve01`).
 4. On a fresh state, install `add` and `double_v1` providers and create the initial self-model (revision 1). If state already exists, do not reset it.
 5. Create a running `RuntimeInstance` for the current process and write `control/ready.json`.
-6. Loop: update heartbeat; process one inbox JSON at a time (sorted); create the outbox result; check for `control/stop`.
-7. On stop or Ctrl+C: finish the runtime as `stopped` with `normal_exit`, close DB, release lock, write `stopped.json`, remove `ready.json`.
-8. A later `start` on the same home creates a new run id for the **same process id** and preserves state, providers, self-model, policy, and history.
+6. Loop: update heartbeat; check for `control/stop`; if not stopping, process one inbox JSON at a time (sorted), write the outbox result, and sleep. A pending stop request prevents another inbox item from being handled.
+7. On normal stop or Ctrl+C: finish the runtime as `stopped` with `normal_exit`, close DB, release lock, write `stopped.json`, and remove `ready.json`; the process exits 0 if finalization succeeds (a finalization failure exits non-zero).
 
-`node_runtime.py` and `mve06.py` have their own lifecycle code. `g1_node` reuses MVE-06 helper functions and `process_task` rather than invoking the old node's `start_node`/`main`. They should not be run against the same home concurrently.
+**Abnormal exit, `lost`, and restart.** If an unexpected application exception escapes the loop, `start_node` logs it and exits non-zero **without** calling `finish_runtime_instance`: the existing runtime instance is not marked `stopped`, `stopped.json` is not written, and `ready.json` may remain. The `finally` block still closes the DB and releases the lock on a best-effort basis. `g1_node` itself never writes `lost`; on the **next** `start` of the same home it removes stale `ready/stopped/stop` control files, and `store.start_runtime_instance` calls `_recover_active_runtime_for_start`, which marks any prior `running`/`stopping` instance as `lost` with `stop_reason='stale_runtime_instance'` (abandoning incomplete stop requests where applicable) before creating the new `running` instance. `KeyboardInterrupt` is treated as a normal exit; other `BaseException` subclasses are not caught by the generic `Exception` handler, though `finally` still releases the lock. These are recovery-on-next-start semantics, not a crash-consistency guarantee.
+
+After a normal stop or a recovered `lost` instance, a later `start` on the same home creates a new run id for the **same process id** and preserves state, providers, self-model, policy, and history. The previous instance is `stopped` after a normal exit or `lost` after the abnormal/recovery path.
+
+`node_runtime.py` and `mve06.py` have their own lifecycle code. `g1_node` implements its own lifecycle/queue loop and reuses MVE-06 helper functions (`_guard_home`, atomic JSON, runtime view/constants, and the semantic `process_task` path) rather than invoking the old node's `start_node`/`main`. They should not be run against the same home concurrently.
 
 ## 6. Process Model
 
 - A single `mve-01` process is bootstrapped in each experimental database. It has a stable UUID, lifecycle fields, and one `ProcessState` row with a version integer.
 - State updates use optimistic concurrency: `RuntimeFacade.update_process_state(process_id, new_state, expected_version)` increments the version and fails if the expected version is stale.
-- `ProcessState.state` is a namespaced JSON map. Different modules own distinct keys (`mve01` … `mve10`, `mve07`, `mve08`, `mve09`, `mve04`, `mve06`). `g1_node` relies on this coexistence.
+- `ProcessState.state` is a namespaced JSON map. MVE modules that persist state use the keys `mve01` through `mve09` (there is no `mve10` state namespace); `mve10` is a five-round choreography that reads/uses the MVE-08 and MVE-09 state. `g1_node` relies on the coexistence of the `mve04`, `mve06`, `mve08`, and `mve09` namespaces and its provider/self-model summaries.
 - A shared global state version is not a per-module version: one learning operation can bump it for provider replacement and again for self-model update.
-- `RuntimeInstance` records process id, run id, pid, states (`running`, `stopping`, `stopped`, `lost`), heartbeat, and stop fields. Multiple instances for one process are expected across restarts.
+- `RuntimeInstance` records process id, run id, pid, states (`running`, `stopping`, `stopped`, `lost`), heartbeat, and stop fields. Multiple instances for one process are expected across restarts. `lost` is written during the next-start recovery described in §5, not by `g1_node` during its own run.
 
 ## 7. Mechanism Model
 
@@ -143,11 +146,12 @@ Tests mirror these modules under `tests/`: foundation tests, `test_mve01..10.py`
   2. Uses the `add` call result and expected target from that task.
   3. Iterates local transform providers other than the active one, validates each, and actually invokes its handler on the intermediate value.
   4. Accepts only a candidate whose result equals the expected target; otherwise writes `mve.learning.no_change` and changes no provider/self-model.
-  5. On a match, applies the whole learning operation in **one SQLite transaction**: `mve.learning.applied` → old provider Memory superseded → new provider Memory → `mve.provider.replaced` → state `mve08.slots` → `mve.self_model.updated` → old self-model Memory superseded → new self-model Memory (with `source_event_id`) → state `mve09`.
+  5. Once a candidate has been selected (the candidate search, validation, and handler invocation happen before the transaction), the **write application** is one SQLite transaction: `mve.learning.applied` → old provider Memory superseded → new provider Memory → `mve.provider.replaced` → state `mve08.slots` → `mve.self_model.updated` → old self-model Memory superseded → new self-model Memory (with `source_event_id`) → state `mve09`.
 - Self-model Memory content includes capabilities (provider id/version/handler/hash/memory id), descriptive permission views (`allowed_slots`, `allowed_providers`), and last-learning provenance. It is a **description**, not an enforced authorization system. `permissions` are not consulted as a decision gate by `g1_node`.
 - `mve09.refresh_self_model(...)` is used for the initial revision and explicit refresh; learning uses the atomic path described above.
 - `g1_node` invokes `mve09.run_task` for compute tasks. MVE-10 is not imported by `g1_node`; the multi-round behaviour is produced by repeated MVE-09 tasks.
 - G-01 scope: single-process, application-exception rollback. It does not establish OS-crash, power-loss, concurrent-writer, or commit-unknown safety.
+- Attribution detail: `mve.learning.applied` carries feedback/from/to metadata but not the new memory id; the new id is available through `last_learning`, `mve.provider.replaced`'s old/new memory ids, and the new provider memory. `mve.provider.replaced` is recorded with source `mve08` and no `caused_by_event_id`; `mve.self_model.updated` cites the learning event.
 
 ## 12. Capability Acquisition and Composition
 
@@ -170,22 +174,22 @@ The implemented replacement mechanism is provider-slot replacement:
 
 ## 14. SQLite Data Flow
 
-- Node input: JSON inbox file → `g1_node.process_request` → either `mve09.run_task` (compute), `mve04.run_trial` (policy), or `mve06.process_task` (semantic).
+- Node input: JSON inbox file → `g1_node.process_request` → either `mve09.run_task` (compute), `mve04.run_trial` or `mve04.reset_policy` (policy), or `mve06.process_task` (semantic).
 - Each experiment path writes its own `inputs`, `events`, `memories`, and `ProcessState` namespaces through `RuntimeFacade`/`SQLiteStore`.
 - Result: JSON outbox file. The client `ask` reads only the outbox and does not open the database.
-- `status` opens the database read-only (`open_existing`) and reads processes, runtimes, state, memory summaries, and queue counts.
-- `recover()` scan (`CognitionService.recover`) validates cognition chains; `recover` in I1/I2 helpers is used by tests/evidence. It scans all inputs for the process, not just one run id.
+- `status` opens an existing database with `open_existing()` (SQLite `mode=rw`; it never creates or migrates) and performs only read queries; it does not set `query_only`. It reports processes, runtimes, state, memory summaries, provider/policy/self-model summaries, and queue counts, but it does not run recovery.
+- `CognitionService.recover()` is a read-only inspection API: it builds results/conflicts over **all inputs of the process**, while its pending/unprocessed set is scoped to the `run_id` passed to the `CognitionService` instance. It does not execute inputs or repair chains. In this release it is used by `mve10` and tests; **`g1_node` does not call `recover()` on start, during tasks, or in `status`, and includes no automatic cognitive-recovery loop.**
 - Tables in schema v2: `processes`, `process_states`, `mechanisms`, `relations`, `relation_endpoints`, `relation_changes`, `inputs`, `events`, `memories`, `runtime_instances` (and migration `0002_runtime_instance.sql`). No new tables were added for MVE experiments or `g1_node`; experiment state lives in JSON and existing tables.
 
 ## 15. `g1_node` Integration
 
 `seednode/g1_node.py` is one foreground node entry that uses:
 
-- **Lifecycle shell (from MVE-06 helpers):** `_guard_home`, atomic JSON writes, file lock, ready/stopped files, inbox/outbox/processed queues, runtime heartbeat/instances.
+- **Lifecycle shell and queue:** `g1_node` implements its own foreground lifecycle and inbox/outbox/processed queue loop. It reuses MVE-06 helpers for home guarding, atomic JSON, runtime view/constants, and the semantic `process_task` path; `RuntimeFileLock` is defined in `node_runtime.py` and imported via `mve06`. It also uses MVE-01 bootstrap/path guards and MVE-08/MVE-09 initialization helpers.
 - **Request classification:** explicit task types `double_sum` (a.k.a. compute), `policy_choice`, `policy_reset`, `semantic_choice`; `prompt` implies semantic; `options`/`target` alone are **not** semantic tasks. Unknown or mixed fields are rejected with `G1NodeError`.
 - **Compute:** `mve09.run_task` with `add` + active transform provider; initial installation uses `mve08.install_provider`; learning is triggered by retry feedback.
 - **Policy:** `mve04.run_trial` / `mve04.reset_policy`; `--no-learn-policy` disables persistence for that trial; `--reset-policy` clears the active policy.
-- **Semantic:** only an explicit semantic request constructs `mve05.DeepSeekModelAdapter`; it then calls `mve06.process_task` with the adapter. The compute and policy paths never construct an adapter or read a key.
+- **Semantic:** only an explicit semantic request constructs `mve05.DeepSeekModelAdapter`; it then calls `mve06.process_task` with the adapter. The semantic CLI also uses `mve05` default prompt/options/target and input validation. The compute and policy paths never construct an adapter or read a key.
 - **Status:** reads provider slots, mve09 self-model revision/last learning, mve04 policy state, mve06 last task, queue counts, pending input counts, runtime state.
 
 What `g1_node` does **not** integrate: MVE-02 (Need), MVE-03 (query/Observation), MVE-07 explicit acquisition, MVE-10 as a module, real external tools/actions, Grant enforcement, and a full unified E1 decision cycle.
