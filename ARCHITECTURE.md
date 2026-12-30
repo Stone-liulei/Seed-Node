@@ -38,7 +38,8 @@ This document describes the **implemented** architecture of Seed Node G1 at rele
 | Entry points                                                             |
 |  python -m seednode ...                 (CLI: init/migrate/status/stop)  |
 |  python -m seednode.node_runtime ...    (older runtime entry)            |
-|  python -m seednode.mve01..mve10 demo   (experiment CLIs)                |
+|  python -m seednode.mve01..mve05 demo  (experiment CLIs)                 |
+|  python -m seednode.mve07..mve10 demo  (experiment CLIs)                 |
 |  python -m seednode.mve06 start|ask|... (older semantic node)            |
 |  python -m seednode.g1_node start|ask|... (integrated research node)     |
 +--------------------------------------------------------------------------+
