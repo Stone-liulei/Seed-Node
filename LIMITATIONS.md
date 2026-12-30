@@ -5,7 +5,7 @@ This document states what Seed Node G1 at release candidate `0.1.0-public-rc1` h
 ## Status Vocabulary
 
 - **Verified (experimental):** supported by deterministic tests and/or a documented reproducible experiment within a stated scope.
-- **Partially Verified:** some experimental evidence exists, but the full behaviour, controls, or integration are incomplete.
+- **Partially Verified (Partial):** some experimental evidence exists, but the full behaviour, controls, or integration are incomplete.
 - **Not Implemented:** the code or workflow does not exist or is not wired into the current integrated node.
 - **Not Demonstrated:** not enough evidence has been collected to support the claim.
 - **Not Accepted:** G1 as a whole has not passed the required acceptance gates and no Human Owner acceptance has been given.
@@ -19,10 +19,10 @@ This document states what Seed Node G1 at release candidate `0.1.0-public-rc1` h
 | E2 — capability acquisition/composition | **Partial** | MVE-07 local explicit acquire/self-test/compose; provider replacement; no automatic discovery, real tools, or grant system |
 | E3 — mechanism replacement/continuity | **Partial** | Provider-slot replacement with validation/failure/rollback/restart in experiments; no formal mechanism/ChangeProposal workflow |
 | E4 — multi-round change | **Partial** | Deterministic MVE-10/I1/I2 multi-round loops; no full E4, real environment changes, or long-duration studies |
-| 14 original criteria | **No formal PASS** | Some have experimental support; none is treated as a complete G1 acceptance result |
+| 14 original criteria | **No formal PASS** | Some criteria have partial or experimental evidence, but none has been formally accepted as a complete G1 acceptance result |
 | Eight abilities | **2 Supported (experimental), 6 Partial** | Memory and Learning have experimental support; Perception, Understanding, Reasoning, Action, Feedback, Self-Model are Partial |
 | R1–R10 / L3 | **Partial / Not fully demonstrated** | R5 (long model/tool wait heartbeat) and R9 (keeps running after harness exit) were not formally demonstrated; no OS crash/power-loss/concurrency matrix |
-| Task C / Windows acceptance host | **Not Accepted / Paused** | Task C was not run for this candidate; 46 case IDs exist in the internal host, 20 labeled NOT_IMPLEMENTED; it is excluded from this release candidate |
+| Task C / Windows acceptance host | **Not Accepted (Paused)** | Task C was not run for this candidate; 46 case IDs exist in the internal host, 20 labeled NOT_IMPLEMENTED; it is excluded from this release candidate |
 | Production readiness | **No** | Research prototype only; no production support, security certification, or SLA |
 
 ## 1. G1 Is Not Accepted
@@ -48,7 +48,7 @@ These pieces do not form one E1 scenario with real raw feedback, hidden variants
 
 ## 4. MVE-02 and MVE-03 Are Not Integrated into `g1_node`
 
-`g1_node` imports MVE-01 helpers, MVE-04, MVE-05, MVE-06, MVE-07 (`_is_int` only), MVE-08, and MVE-09. It does **not** import `mve02`, `mve03`, or `mve10`.
+`g1_node` reuses selected helpers from MVE-01, MVE-05, MVE-06, MVE-07 (`_is_int` only), MVE-08, and MVE-09, and integrates MVE-04 policy functionality. It does **not** import `mve02`, `mve03`, or `mve10`.
 
 - MVE-02 Need formation and MVE-03 query/Observation remain standalone fresh-DB experiments.
 - `g1_node` has no Need/Observation task family and produces no `mve.need.*`/`mve.observation.*` events in its compute/policy/semantic flows.
@@ -79,7 +79,7 @@ The Windows acceptance host under `acceptance/windows/` was **excluded** from th
 ## 8. Reliability Boundaries
 
 - **G-01** proves only single-process application-layer exception rollback for the learning application transaction. It does **not** prove OS crash, power-loss, process kill during a transaction, SQLite commit-unknown, concurrent-writer, or fsync semantics.
-- **F-1** (outbox transient-read failure) was handled by retrying only the read of the same outbox within the timeout. The original transient cause (for example, Windows file visibility/antivirus scanning) was **not proven**; there may be other I/O, permission, or concurrency failures outside this fix.
+- **F-1** (outbox transient-read failure) was handled by retrying only the read of the same outbox within the timeout. The underlying cause of the transient read failure was **not established**. Windows file visibility delays or antivirus scanning are possible explanations, not verified causes. There may be other I/O, permission, or concurrency failures outside this fix.
 - **F-2** is an observed audit-retention limitation: after a policy reset, `last_policy_reset` is visible in state/status until the next policy trial rewrites the MVE-04 context; the reset Event remains.
 - Tests cover normal stop, single-instance lock, bounded heartbeat/status, and specific failpoints. They do not establish long-running operation, recovery from kill/power loss, concurrent clients, multiple nodes sharing a home, database corruption, disk-full, or latency/performance guarantees.
 - `RuntimeFileLock` and `RuntimeInstance` are Windows-oriented foundation mechanisms; no production fencing/distributed consensus is present.
@@ -88,8 +88,8 @@ The Windows acceptance host under `acceptance/windows/` was **excluded** from th
 ## 9. Real Model Evidence Is Limited
 
 - Real model calls are optional and outside the deterministic test suite.
-- The I2 real semantic path was validated with **one default multiple-choice prompt** (`alpha,beta,gamma`, target `beta`), one request, `beta`/satisfied, usage 71 prompt + 5 completion tokens, latency 735.451 ms. The request default was `deepseek-chat`; the response model label was `deepseek-flash`.
-- MVE-05 and MVE-06 also had single historical real calls; the ledger accounts for seven historical calls in total, but only three have archived primary call records and billing was not independently verified.
+- The integrated I2 semantic path has one observed default multiple-choice model call (`alpha,beta,gamma`, target `beta`), producing `beta`/satisfied, with usage of 71 prompt + 5 completion tokens and latency of 735.451 ms. The request default was `deepseek-chat`; the response model label was `deepseek-flash`.
+- MVE-05 and MVE-06 also have one historical real model call each. The historical application ledger accounts for seven calls in total, but only three calls have archived primary call records. The remaining ledger entries are not independently verified against provider billing records.
 - No multi-prompt evaluation, Chinese prompt evaluation, failure/timeout/invalid-JSON path through the integrated node, model comparison, statistical significance, or safety evaluation of model outputs is claimed.
 - Real model results are not deterministic and are not guaranteed to reproduce. API keys are never required for the deterministic test suite.
 
@@ -127,4 +127,4 @@ The following remain open (not release blockers for a clearly labelled experimen
 
 ## 13. Public Release Status of This Candidate
 
-This release candidate addresses the pre-release audit blockers (personal paths, license, documentation, source-only run path, Git baseline, CI configuration) and is ready for **Human Owner release review**. The repository may be staged on GitHub as a private repository. No public visibility change or formal GitHub Release has been authorized. It is not a formal G1 acceptance. Public release requires separate Human Owner authorization.
+This release candidate has completed the documented remediation of the pre-release audit blockers (personal paths, license, documentation, source-only run path, Git baseline, and CI configuration). It is ready for **Human Owner release review**, not automatic publication approval. The repository may be staged on GitHub as a private repository. No public visibility change or formal GitHub Release has been authorized. It is not a formal G1 acceptance. Public release requires separate Human Owner authorization.
