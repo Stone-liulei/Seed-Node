@@ -1,0 +1,562 @@
+{
+  "manifest_version": "1.0",
+  "project": "Seed Node G1",
+  "version": "0.1.0-public-rc1",
+  "package_version": "0.1.0rc1",
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2026 Liulei",
+  "release_date": "2026-12-30",
+  "repository": "https://github.com/Stone-liulei/seed-node",
+  "description": "Experimental research prototype. G1 is not accepted. Source-only release candidate; no pip install.",
+  "manifest_scope": "This manifest lists every release file in the public directory except .git/ and release-manifest.json itself. A valid release tree contains exactly these files plus .git/ (when version-controlled) and release-manifest.json.",
+  "counts": {
+    "ci": 1,
+    "configuration": 2,
+    "documentation": 8,
+    "source": 36,
+    "tests": 21,
+    "total": 68,
+    "total_bytes": 1275087
+  },
+  "source_files": [
+    "seednode/__init__.py",
+    "seednode/__main__.py",
+    "seednode/cli.py",
+    "seednode/cognition.py",
+    "seednode/cognition_runtime.py",
+    "seednode/cognition_service.py",
+    "seednode/config.py",
+    "seednode/domain/__init__.py",
+    "seednode/domain/event.py",
+    "seednode/domain/input.py",
+    "seednode/domain/mechanism.py",
+    "seednode/domain/memory.py",
+    "seednode/domain/process.py",
+    "seednode/domain/relation.py",
+    "seednode/domain/runtime.py",
+    "seednode/g1_node.py",
+    "seednode/local_minimal_processor.py",
+    "seednode/mve01.py",
+    "seednode/mve02.py",
+    "seednode/mve03.py",
+    "seednode/mve04.py",
+    "seednode/mve05.py",
+    "seednode/mve06.py",
+    "seednode/mve07.py",
+    "seednode/mve08.py",
+    "seednode/mve09.py",
+    "seednode/mve10.py",
+    "seednode/node_runtime.py",
+    "seednode/ports/__init__.py",
+    "seednode/ports/capability.py",
+    "seednode/ports/model.py",
+    "seednode/runtime.py",
+    "seednode/storage/__init__.py",
+    "seednode/storage/migrations/0002_runtime_instance.sql",
+    "seednode/storage/schema.sql",
+    "seednode/storage/sqlite.py"
+  ],
+  "test_files": [
+    "tests/__init__.py",
+    "tests/test_cognition.py",
+    "tests/test_cognition_runtime.py",
+    "tests/test_cognition_service.py",
+    "tests/test_cognition_worker.py",
+    "tests/test_g1_node.py",
+    "tests/test_local_minimal_processor.py",
+    "tests/test_mve01.py",
+    "tests/test_mve02.py",
+    "tests/test_mve03.py",
+    "tests/test_mve04.py",
+    "tests/test_mve05.py",
+    "tests/test_mve06.py",
+    "tests/test_mve07.py",
+    "tests/test_mve08.py",
+    "tests/test_mve09.py",
+    "tests/test_mve10.py",
+    "tests/test_node_runtime.py",
+    "tests/test_release_paths.py",
+    "tests/test_runtime.py",
+    "tests/test_storage.py"
+  ],
+  "documentation_files": [
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "EXPERIMENTS.md",
+    "LICENSE",
+    "LIMITATIONS.md",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "configuration_files": [
+    ".gitignore",
+    "pyproject.toml"
+  ],
+  "ci_files": [
+    ".github/workflows/tests.yml"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "category": "ci",
+      "bytes": 771,
+      "sha256": "4495e10a2a5d337a8376f4b9c09408e499fd9fd7b67e8cd080e0aadc20f99cad"
+    },
+    {
+      "path": ".gitignore",
+      "category": "configuration",
+      "bytes": 461,
+      "sha256": "51c9e9c57142ef73033f05c8e74b8712eda30c9810a627dbee907a487ca81ea9"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "category": "documentation",
+      "bytes": 20878,
+      "sha256": "e47718b5e7c9fa8ac22dd3bf5bf5b688721879eaa92f96d10ea6a5556cdbc8be"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "category": "documentation",
+      "bytes": 2638,
+      "sha256": "c8f8e70314ebd0e2c0a899f7571b6a515ab538b968413bd9a1487710dbcb1618"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "category": "documentation",
+      "bytes": 8119,
+      "sha256": "1d5692818bb3d8e7a9167638986814067fc9d9577ebf67ae678ba6ab38b1f893"
+    },
+    {
+      "path": "EXPERIMENTS.md",
+      "category": "documentation",
+      "bytes": 28881,
+      "sha256": "c5a8c4d02968a723cfaf2d27661538dc113b850222798bf17a2ab19a6b83096e"
+    },
+    {
+      "path": "LICENSE",
+      "category": "documentation",
+      "bytes": 11380,
+      "sha256": "deb07f6a8b77c2b2ef4a3f53a3f58899d83eb6188625d590cf134f3384367ce0"
+    },
+    {
+      "path": "LIMITATIONS.md",
+      "category": "documentation",
+      "bytes": 13750,
+      "sha256": "846563efd947af62475117a569287de12342b1d1334d799d6dc43304072dbe31"
+    },
+    {
+      "path": "pyproject.toml",
+      "category": "configuration",
+      "bytes": 1134,
+      "sha256": "87d82ae5db543d681bdf0a8181c076a05bbcceca4403be475bf6a48da785f26c"
+    },
+    {
+      "path": "README.md",
+      "category": "documentation",
+      "bytes": 20515,
+      "sha256": "d309308b4fc433bbc5fe73047d04505c29c25fd5c2a630c8fc3971ac9071333e"
+    },
+    {
+      "path": "SECURITY.md",
+      "category": "documentation",
+      "bytes": 6744,
+      "sha256": "a1f5a38dca87d3ea5a95fae44ee72f44de8cfd327159339b9141849e9c38f936"
+    },
+    {
+      "path": "seednode/__init__.py",
+      "category": "source",
+      "bytes": 81,
+      "sha256": "ebb947dff4fa8093dc5b1c870523ba1b002a1d830f16737a52523fc63a35f2db"
+    },
+    {
+      "path": "seednode/__main__.py",
+      "category": "source",
+      "bytes": 131,
+      "sha256": "9e49a9eb38bb63f31358f21b0b863624b347f16d024f201fd341f59e8f489b16"
+    },
+    {
+      "path": "seednode/cli.py",
+      "category": "source",
+      "bytes": 9134,
+      "sha256": "5a046346dee92c5169487624daa7da357a7ee2731a992e4593f108cd28874001"
+    },
+    {
+      "path": "seednode/cognition.py",
+      "category": "source",
+      "bytes": 28230,
+      "sha256": "3f32f8a73ab1fdd7786dd8a2ada35c4260ddd8c89237f47724d96ccbc8beb0c3"
+    },
+    {
+      "path": "seednode/cognition_runtime.py",
+      "category": "source",
+      "bytes": 5186,
+      "sha256": "2251c2a849f39afdd90172662e504b6335e2d120534c0ce5bfa0b8e6c7080e2f"
+    },
+    {
+      "path": "seednode/cognition_service.py",
+      "category": "source",
+      "bytes": 45456,
+      "sha256": "4b2f75efa0e7e2e555d61ddc1543c6183445c774060568f7553d4613fa16ca32"
+    },
+    {
+      "path": "seednode/config.py",
+      "category": "source",
+      "bytes": 916,
+      "sha256": "c38b5267780ecaa650955fb52a28c6a63fe25a8b5f1f014b0929c3543aa832fb"
+    },
+    {
+      "path": "seednode/domain/__init__.py",
+      "category": "source",
+      "bytes": 566,
+      "sha256": "852733390f178c207ca74ec589863ce0f2c5d6978fa6cae5fd9094bd31aa5d59"
+    },
+    {
+      "path": "seednode/domain/event.py",
+      "category": "source",
+      "bytes": 613,
+      "sha256": "712ae0ba79ba5393490018e8b8b96d3548f27b4d8fedb11712e9aa533115130c"
+    },
+    {
+      "path": "seednode/domain/input.py",
+      "category": "source",
+      "bytes": 501,
+      "sha256": "d8f0b52d1b1d09553a050591c7182aa0bd432d64d91a72dd745f28a7a4d22858"
+    },
+    {
+      "path": "seednode/domain/mechanism.py",
+      "category": "source",
+      "bytes": 464,
+      "sha256": "ff5f69e864d2c8c71681c2e781c16c8b7b5377b95f1acb29da80dcbe786e2faa"
+    },
+    {
+      "path": "seednode/domain/memory.py",
+      "category": "source",
+      "bytes": 444,
+      "sha256": "ce866a1d8b1b46b8d488712a873a0d68160dabed35fab7708be3f9bfeb507609"
+    },
+    {
+      "path": "seednode/domain/process.py",
+      "category": "source",
+      "bytes": 971,
+      "sha256": "360815e7491bc9a57e6f8b884f3d5391941ad6c791c8e1a04d99818b1c92b305"
+    },
+    {
+      "path": "seednode/domain/relation.py",
+      "category": "source",
+      "bytes": 991,
+      "sha256": "9a5b41399ac2ffd7194248d363cf3305e7bb6c71591ad6844b1d10fd53c7fb87"
+    },
+    {
+      "path": "seednode/domain/runtime.py",
+      "category": "source",
+      "bytes": 5588,
+      "sha256": "1a502f415601af250fcb7dd9b1ce6c27dc6ff083cf00c02461cd6dd81921e1be"
+    },
+    {
+      "path": "seednode/g1_node.py",
+      "category": "source",
+      "bytes": 25112,
+      "sha256": "a57bebd48edb6c2dabe704b865166e6e425fcc687486f7c348eadfab13e6832a"
+    },
+    {
+      "path": "seednode/local_minimal_processor.py",
+      "category": "source",
+      "bytes": 15311,
+      "sha256": "00a66585f081997175c9a2ac2160ae28427bda09641ce9a996d49cd6d6542cd0"
+    },
+    {
+      "path": "seednode/mve01.py",
+      "category": "source",
+      "bytes": 25067,
+      "sha256": "16b6db1938f27280d1fc16bcab204bf1bb88700b85c9ac3b7cda7e63ae69c811"
+    },
+    {
+      "path": "seednode/mve02.py",
+      "category": "source",
+      "bytes": 18943,
+      "sha256": "53b8ba0f0e799dc3abd713b4d0977b6b585c821821b3448115884368dd1b1d2c"
+    },
+    {
+      "path": "seednode/mve03.py",
+      "category": "source",
+      "bytes": 24167,
+      "sha256": "28bfdd97ab78aca26cdc021c8dff30d37893608a9e3fd39cfb117ef1878bea11"
+    },
+    {
+      "path": "seednode/mve04.py",
+      "category": "source",
+      "bytes": 19467,
+      "sha256": "ffa106f9bccf09e70a6248cfd29408529a64d24808ad34224a520f72a8b14075"
+    },
+    {
+      "path": "seednode/mve05.py",
+      "category": "source",
+      "bytes": 24691,
+      "sha256": "a24dbfbde3a84c265c555ad208e5010b378116136f385c68bba1069da8ba5321"
+    },
+    {
+      "path": "seednode/mve06.py",
+      "category": "source",
+      "bytes": 24547,
+      "sha256": "44b4b06babd801d587bf66b16ff3dda012bb5e0dd64d25398f49e3745d441c14"
+    },
+    {
+      "path": "seednode/mve07.py",
+      "category": "source",
+      "bytes": 24375,
+      "sha256": "bda03fbeb0bfeb2ac9b8cf7f927e626365a6b4fa15cbf73f4465b7948d8b9e25"
+    },
+    {
+      "path": "seednode/mve08.py",
+      "category": "source",
+      "bytes": 28222,
+      "sha256": "4525d3f93dc92c627e9be331a763784617e04e7791103d61e010fede0083d4de"
+    },
+    {
+      "path": "seednode/mve09.py",
+      "category": "source",
+      "bytes": 24328,
+      "sha256": "1293e9c4a3dc616e841fbf9e87feb6c108897837f607353b42d8eb2b17d8e278"
+    },
+    {
+      "path": "seednode/mve10.py",
+      "category": "source",
+      "bytes": 11354,
+      "sha256": "ec72803b59cb8e8afabeb78ce71d38bf47498d5d83ad44b7d97d11d2a87f23dd"
+    },
+    {
+      "path": "seednode/node_runtime.py",
+      "category": "source",
+      "bytes": 38506,
+      "sha256": "997272641192c9f5ecf9b3eeaa72dbae8f6af11ebecc2bbe4263daa884249be3"
+    },
+    {
+      "path": "seednode/ports/__init__.py",
+      "category": "source",
+      "bytes": 339,
+      "sha256": "e83bede5be6c6bb144edeb1fc0d33e1d7b176b6fdbeced930a4b1c99b6cc7e12"
+    },
+    {
+      "path": "seednode/ports/capability.py",
+      "category": "source",
+      "bytes": 895,
+      "sha256": "b06406125a977bf1a0ac7cfb4fc27ba9f6b083cce69aaa927092dee57c16d6f9"
+    },
+    {
+      "path": "seednode/ports/model.py",
+      "category": "source",
+      "bytes": 1022,
+      "sha256": "652b0316f63483ed2e79ae1b06b103687e83b1cc625ba766b87506914fd4b3bd"
+    },
+    {
+      "path": "seednode/runtime.py",
+      "category": "source",
+      "bytes": 12433,
+      "sha256": "a2f4d9222254313ce25ffca302ee757649cee81fc5fcb03678bec34267cacb24"
+    },
+    {
+      "path": "seednode/storage/__init__.py",
+      "category": "source",
+      "bytes": 497,
+      "sha256": "ca4395d4f1d49b337dfaae49ee893792aa592b8751fb822ed8d2c6cab3880499"
+    },
+    {
+      "path": "seednode/storage/migrations/0002_runtime_instance.sql",
+      "category": "source",
+      "bytes": 980,
+      "sha256": "b13db99ec1e99f04495e135d3e1e36197170f84025c48548b6148c59434af1e3"
+    },
+    {
+      "path": "seednode/storage/schema.sql",
+      "category": "source",
+      "bytes": 4431,
+      "sha256": "e44b8a2083cfb96115c3c44d4d3db7ea1268fd5f567efb3700daa663599fe0b6"
+    },
+    {
+      "path": "seednode/storage/sqlite.py",
+      "category": "source",
+      "bytes": 103667,
+      "sha256": "9c8f1f2993adc85c582e3ee6f6ef306958e8fb300133c270b66090aa8f5b95c3"
+    },
+    {
+      "path": "tests/__init__.py",
+      "category": "tests",
+      "bytes": 37,
+      "sha256": "442309539dcbc7436fe6a6d55b20efccb7f3ea3ad0ba3f8901455a6b6cbee3cd"
+    },
+    {
+      "path": "tests/test_cognition.py",
+      "category": "tests",
+      "bytes": 28082,
+      "sha256": "2f449942854e4f1f780957bdd34d14b87fc0cedf2c5f6ef311089d6c8526eac4"
+    },
+    {
+      "path": "tests/test_cognition_runtime.py",
+      "category": "tests",
+      "bytes": 20295,
+      "sha256": "25976cf5443dd3d13eb81e756f09ccb775c83817f1bc0f64c3def3c228bef782"
+    },
+    {
+      "path": "tests/test_cognition_service.py",
+      "category": "tests",
+      "bytes": 44989,
+      "sha256": "94d9eb5b166529ebbf90ae1163bf1e573c481fc2f5674a25ce88eb16345106b1"
+    },
+    {
+      "path": "tests/test_cognition_worker.py",
+      "category": "tests",
+      "bytes": 56622,
+      "sha256": "decbc1a9b238136922363a29e2323e59aaa84d1f5a84df245d8872dee4a4ab75"
+    },
+    {
+      "path": "tests/test_g1_node.py",
+      "category": "tests",
+      "bytes": 41529,
+      "sha256": "f84ce6f5f9b2c28b7b5dfdedf0f448a93cc4d80b51e594d228288506fa145106"
+    },
+    {
+      "path": "tests/test_local_minimal_processor.py",
+      "category": "tests",
+      "bytes": 15045,
+      "sha256": "e53b55b4b19e984e529705c7ee03341dea2b2131552b1f387c38db5b0f39423f"
+    },
+    {
+      "path": "tests/test_mve01.py",
+      "category": "tests",
+      "bytes": 24423,
+      "sha256": "5ddb173e6732551fb06f47e79cfaa1a5cef5c1e784e2b486a4eb0c11992a9f29"
+    },
+    {
+      "path": "tests/test_mve02.py",
+      "category": "tests",
+      "bytes": 19110,
+      "sha256": "cab432509e4057303f61211aabab8caa74c152d33262437ab7457c24f841652c"
+    },
+    {
+      "path": "tests/test_mve03.py",
+      "category": "tests",
+      "bytes": 23033,
+      "sha256": "ea7e47f09556919f18fc7b78b37917a928d3e286309da9531258dfb8052ffb40"
+    },
+    {
+      "path": "tests/test_mve04.py",
+      "category": "tests",
+      "bytes": 21999,
+      "sha256": "e60c43263ad84fcafae28a1896e6382ad35284073d312aa1a259127635b9c39a"
+    },
+    {
+      "path": "tests/test_mve05.py",
+      "category": "tests",
+      "bytes": 15555,
+      "sha256": "a871a5bddf664ecd9900c9ec8fd70bade1fa5e117777f46809e8e24e6f22acdc"
+    },
+    {
+      "path": "tests/test_mve06.py",
+      "category": "tests",
+      "bytes": 19064,
+      "sha256": "3d6ed17aab9dfc1010e05074d60692f4a4ac9100d58088dbc26d5e83c5d831b1"
+    },
+    {
+      "path": "tests/test_mve07.py",
+      "category": "tests",
+      "bytes": 20590,
+      "sha256": "f383390e8511587c9abf8757f10b21ada83fda2c9dbb900a268303776aa72343"
+    },
+    {
+      "path": "tests/test_mve08.py",
+      "category": "tests",
+      "bytes": 20980,
+      "sha256": "98063511de0ff1f1df9e0c480fe85ae1207c30edb8f94f72b006596ecb138fdd"
+    },
+    {
+      "path": "tests/test_mve09.py",
+      "category": "tests",
+      "bytes": 29405,
+      "sha256": "6a7dd7d443bb1e62cbac490b4d7c8236f3de3e9aa6a37d532c25471e517926b0"
+    },
+    {
+      "path": "tests/test_mve10.py",
+      "category": "tests",
+      "bytes": 18256,
+      "sha256": "61a25896944d1f612dbb2a85beaea1bb3c8d1b26f21ed4434ca24f765137a340"
+    },
+    {
+      "path": "tests/test_node_runtime.py",
+      "category": "tests",
+      "bytes": 163955,
+      "sha256": "53505e5a0cb5855f1d2206259ef5854b1a5934755d148b75788332d96c857bf5"
+    },
+    {
+      "path": "tests/test_release_paths.py",
+      "category": "tests",
+      "bytes": 2902,
+      "sha256": "5b1608f9b96f8dfe83a7c9386688dc668651fbc2854f6c3395c936c496befb1c"
+    },
+    {
+      "path": "tests/test_runtime.py",
+      "category": "tests",
+      "bytes": 8568,
+      "sha256": "b5dfdc77f76c60f5a11d4a5cbbef0888b2b6a31a54b51e269e9eaf58e0a7ee5d"
+    },
+    {
+      "path": "tests/test_storage.py",
+      "category": "tests",
+      "bytes": 37751,
+      "sha256": "e403a6ae9e578cc665a928f8272833d186ef16561b5b3aa7da14a802dcbbc254"
+    }
+  ],
+  "excluded_summary": {
+    "virtual_environments": [
+      ".venv/",
+      "venv/"
+    ],
+    "data_and_backups": [
+      "var/",
+      "*.db",
+      "*.sqlite*",
+      "*.backup.db",
+      "node.db",
+      "node homes/control queues"
+    ],
+    "compiled_and_cache": [
+      "**/__pycache__/",
+      "*.pyc",
+      "*.pyo",
+      ".pytest_cache/",
+      ".mypy_cache/",
+      ".ruff_cache/"
+    ],
+    "runtime_outputs": [
+      "runs/",
+      "acceptance/windows/runs/",
+      "*.log",
+      "*.tmp",
+      "ready.json",
+      "stopped.json",
+      "node.lock"
+    ],
+    "credentials": [
+      ".env",
+      ".env.*",
+      "*.key",
+      "*.pem",
+      "secrets/"
+    ],
+    "platform_acceptance_host": [
+      "acceptance/windows/"
+    ],
+    "internal_materials": [
+      "internal audit reports",
+      "internal evidence",
+      "agent/planning/governance documents",
+      "private validation copies"
+    ],
+    "external": [
+      "external .seed-node directory",
+      "API keys",
+      "logs and real node homes"
+    ],
+    "reason": "Not part of the public source release. See LIMITATIONS.md and the release remediation report."
+  }
+}

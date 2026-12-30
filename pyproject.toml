@@ -1,0 +1,29 @@
+[project]
+name = "seed-node-g1"
+version = "0.1.0rc1"
+description = "Seed Node G1: an experimental research prototype for persistent, feedback-learning AI nodes."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+license = { text = "Apache-2.0" }
+authors = [{ name = "Liulei" }]
+keywords = ["seed-node", "ai-node", "persistent-state", "feedback-learning", "research-prototype"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/Stone-liulei/seed-node"
+Repository = "https://github.com/Stone-liulei/seed-node"
+Issues = "https://github.com/Stone-liulei/seed-node/issues"
+
+# This release candidate is delivered as a source checkout. No build backend or
+# third-party dependency is required to run the test suite or node entry points.
+[tool.seednode]
+release_label = "0.1.0-public-rc1"
+license = "Apache-2.0"
+copyright = "Copyright 2026 Liulei"

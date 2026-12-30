@@ -1,0 +1,39 @@
+# Local Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data, databases, backups, logs and local node homes
+var/
+runs/
+acceptance/windows/runs/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.backup.db
+*.log
+node.lock
+ready.json
+stopped.json
+control/
+inbox/
+outbox/
+processed/
+
+# Credentials and local environment
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Local evidence and temporary artifacts
+tmp/
+temp/
+*.tmp
